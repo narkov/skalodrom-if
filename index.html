@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скалодром IF — Івано-Франківськ</title>
+    <meta name="description" content="Скалодром IF — тренування зі скелелазіння для дітей та дорослих в Івано-Франківську. Вул. Гетьмана Мазепи, 142а.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; color: #1a1a2e; background: #fafafa; }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=1600&q=80') center/cover no-repeat;
+            filter: brightness(0.4);
+            z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 700px; padding: 2rem; }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.5rem; }
+        .hero h1 span { color: #f7c948; }
+        .hero p { font-size: 1.25rem; opacity: 0.9; margin-bottom: 2rem; }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #f7c948;
+            color: #1a1a2e;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(247,201,72,0.4); }
+
+        /* Sections */
+        section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+        .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; text-align: center; }
+        .section-subtitle { text-align: center; color: #666; max-width: 600px; margin: 0 auto 3rem; line-height: 1.6; }
+
+        /* About */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .about-grid img { width: 100%; border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+        .about-text h3 { font-size: 1.3rem; margin-bottom: 1rem; color: #f7c948; }
+        .about-text p { line-height: 1.8; color: #444; }
+
+        /* Services */
+        .services { background: #1a1a2e; color: #fff; border-radius: 24px; padding: 4rem 2rem; margin: 3rem auto; max-width: 1100px; }
+        .services .section-title { color: #fff; }
+        .services .section-subtitle { color: rgba(255,255,255,0.6); }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-4px); }
+        .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .card p { font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+        /* Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .gallery-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 16px;
+            transition: transform 0.3s;
+        }
+        .gallery-grid img:hover { transform: scale(1.03); }
+
+        /* Contact */
+        .contact {
+            background: linear-gradient(135deg, #f7c948 0%, #ff6b6b 100%);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            margin: 3rem auto;
+            max-width: 1100px;
+            text-align: center;
+            color: #1a1a2e;
+        }
+        .contact .section-title { color: #1a1a2e; }
+        .contact-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem; margin-top: 2rem; }
+        .contact-item { text-align: center; }
+        .contact-item .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .contact-item h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+        .contact-item p { font-size: 1.1rem; font-weight: 600; }
+        .contact-item a { color: #1a1a2e; text-decoration: none; }
+
+        /* Map */
+        .map { border-radius: 16px; overflow: hidden; margin-top: 2rem; }
+        .map iframe { width: 100%; height: 350px; border: none; }
+
+        /* Footer */
+        footer { text-align: center; padding: 2rem; color: #999; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-info { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Скалодром <span>IF</span></h1>
+        <p>Тренування зі скелелазіння для дітей та дорослих в серці Івано-Франківська</p>
+        <a href="tel:+380673429227" class="btn">Зателефонувати</a>
+    </div>
+</div>
+
+<section>
+    <div class="about-grid">
+        <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?w=800&q=80" alt="Скелелазіння">
+        <div class="about-text">
+            <h3>Про нас</h3>
+            <p>Скалодром IF — це сучасний центр скелелазіння в Івано-Франківську, розташований у приміщенні Манежу коледжу фізичного виховання. Ми пропонуємо тренування як для новачків, так і для досвідчених спортсменів. Наші тренери допоможуть вам освоїти техніку безпечного скелелазіння та підібрати оптимальне спорядження.</p>
+        </div>
+    </div>
+</section>
+
+<div class="services">
+    <h2 class="section-title">Наші послуги</h2>
+    <p class="section-subtitle">Все необхідне для скелелазіння в одному місці</p>
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">🧗</div>
+            <h3>Тренування для дорослих</h3>
+            <p>Індивідуальні та групові тренування зі скелелазіння для будь-якого рівня підготовки</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">👦</div>
+            <h3>Дитячі заняття</h3>
+            <p>Безпечні та захоплюючі тренування для дітей від 10 років під наглядом досвідчених тренерів</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🎒</div>
+            <h3>Консультації зі спорядження</h3>
+            <p>Допоможемо підібрати правильне спорядження для тренувань та підкорення скель</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🏔️</div>
+            <h3>Підготовка до природних скель</h3>
+            <p>Тренування техніки лазіння на природному рельєфі та підготовка до аутдор-сезону</p>
+        </div>
+    </div>
+</div>
+
+<section>
+    <h2 class="section-title">Галерея</h2>
+    <p class="section-subtitle">Атмосфера наших тренувань</p>
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1601224876411-66ee4b9aa6c5?w=600&q=80" alt="Скелелазіння в залі">
+        <img src="https://images.unsplash.com/photo-1516592673884-4a382d1124c2?w=600&q=80" alt="Скалодром стіна">
+        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=600&q=80" alt="Тренування зі скелелазіння">
+    </div>
+</section>
+
+<div class="contact">
+    <h2 class="section-title">Контакти</h2>
+    <div class="contact-info">
+        <div class="contact-item">
+            <div class="icon">📍</div>
+            <h4>Адреса</h4>
+            <p>вул. Гетьмана Мазепи, 142а<br>Івано-Франківськ</p>
+        </div>
+        <div class="contact-item">
+            <div class="icon">📞</div>
+            <h4>Телефон</h4>
+            <p><a href="tel:+380673429227">+38 (067) 342-92-27</a></p>
+        </div>
+        <div class="contact-item">
+            <div class="icon">🕐</div>
+            <h4>Орієнтир</h4>
+            <p>Манеж коледжу<br>фізичного виховання</p>
+        </div>
+    </div>
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2596.5!2d24.7131!3d48.9226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4730c1!2zSXZhbm8tRnJhbmtpdnNr!5e0!3m2!1suk!2sua!4v1" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Скалодром IF, Івано-Франківськ
+</footer>
+
+</body>
+</html>
